@@ -83,7 +83,7 @@ informative:
 --- abstract
 
 This document defines Multi-Sheet Tab-Separated Values (MTSV), a text
-format that carries one or more sheets of tab-separated values in a
+format that carries a sequence of sheets of tab-separated values in a
 single file. MTSV is TSV with one additional dimension: sheets are
 separated by the ASCII form feed (FF) character. A TSV file that is
 encoded in UTF-8, and that contains no NUL, no FF, and no CR other than
@@ -549,8 +549,8 @@ draft-demosra-mtsv-01:
   first sheet whose sheet name is empty, and the term "unnamed sheet" is
   removed. Required generators to write an FF line before every sheet,
   and removed the rule on a first field that begins with U+FEFF, which
-  that requirement makes unnecessary. Used "N/A" in the registration template, as
-  Section 5.6 of RFC 6838 asks.
+  that requirement makes unnecessary. Used "N/A" in the registration
+  template, as Section 5.6 of RFC 6838 asks.
 
 draft-demosra-mtsv-00:
 : Replaces draft-demos-ra-mtsv-00, renamed so that the author component
