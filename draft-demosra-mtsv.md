@@ -196,10 +196,8 @@ name is empty.
 
 ## Character Encoding {#encoding}
 
-An MTSV file is text in the character set identified by the charset
-parameter ({{media-type}}). If the parameter is absent, the character set
-is UTF-8 {{RFC3629}}. The grammar below is expressed in terms of
-characters after decoding.
+An MTSV file is encoded in UTF-8 {{RFC3629}}. The grammar below is
+expressed in terms of characters after decoding.
 
 ## Separators
 
@@ -268,8 +266,7 @@ consistent with {{Section 9 of RFC8259}}.
 
 An MTSV generator MUST produce MTSV files that conform to {{syntax}}.
 
-A generator MUST end every record with a line break. A generator
-SHOULD encode MTSV files in UTF-8, consistent with {{RFC2277}}.
+A generator MUST end every record with a line break.
 
 A generator MUST write an FF line before every sheet, including the
 first, so that generated files can be concatenated ({{interop}}).
@@ -396,13 +393,13 @@ Required parameters:
 : N/A
 
 Optional parameters:
-: charset. MTSV has no in-band charset information, so a default is
-  needed; if charset is absent, UTF-8 is assumed, as
-  {{Section 3 of RFC6657}} specifies for text subtypes that define a
-  default.
+: N/A. The charset parameter is not used, as {{Section 3 of RFC6657}}
+  permits. MTSV files are encoded in UTF-8 ({{encoding}}).
 
 Encoding considerations:
-: 8bit. As per {{Section 4.1.1 of RFC2046}}, this media type uses CRLF to
+: binary. Fields and sheet names have no maximum length, so lines can
+  exceed the 998 octets that {{Section 2.8 of RFC2045}} permits for 8bit
+  data. As per {{Section 4.1.1 of RFC2046}}, this media type uses CRLF to
   denote line breaks in transport. Implementations need to be aware
   that files often use LF alone.
 
@@ -435,6 +432,9 @@ Additional information:
   Macintosh file type code(s):
   : N/A
 
+  Object Identifier(s):
+  : N/A
+
 Person & email address to contact for further information:
 : Demos Ra (demos_ra@hotmail.com)
 
@@ -462,12 +462,9 @@ HT, LF, CRLF, and FF are protocol elements. Fields and sheet names are
 text ({{data-model}}), as {{Section 2 of RFC2277}} requires a protocol
 to distinguish.
 
-An MTSV file carries no in-band charset information. The charset
-parameter of the media type identifies the charset ({{media-type}}), and
-UTF-8 is assumed when that parameter is absent ({{encoding}}), so that a
-stored file remains readable without it, as {{Section 3.2 of RFC2277}}
-advises. Any other charset is one registered in the IANA charset
-registry, as {{Section 3.1 of RFC2277}} requires.
+The charset of an MTSV file is UTF-8 ({{encoding}}). This identifies the
+charset of all text in the file and uses UTF-8, as
+{{Section 3.1 of RFC2277}} requires.
 
 Sheet names are internationalized. A sheet name is text and follows the
 same rules as a field ({{data-model}}); it is not a US-ASCII identifier.
