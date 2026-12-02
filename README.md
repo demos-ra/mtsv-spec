@@ -27,11 +27,11 @@ Get Started
 Details
 -------
 
-* Status: individual Internet-Draft
+* Status: individual Internet-Draft, intended for the Independent Submission stream as an Informational RFC
 * Media type: [text/prs.mtsv in the IANA Media Types registry](https://www.iana.org/assignments/media-types/text/prs.mtsv), as the draft defines it
 * Version: the revision number in the draft's name, on the [Datatracker](https://datatracker.ietf.org/doc/draft-demosra-mtsv/)
 * Layout: [draft-demosra-mtsv.md](draft-demosra-mtsv.md), the draft; [examples/](examples/), its examples
-* License: [LICENSE.md](LICENSE.md): every contribution is a Contribution to the IETF Standards Process, under BCP 78 and BCP 79, as [CONTRIBUTING.md](CONTRIBUTING.md) states
+* License: [LICENSE.md](LICENSE.md): every contribution is subject to BCP 78 and BCP 79, and to RFC 5744 for the Independent Submission stream, as [CONTRIBUTING.md](CONTRIBUTING.md) states
 
 Get Help
 --------

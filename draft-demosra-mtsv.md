@@ -4,7 +4,7 @@ abbrev: "MTSV"
 category: info
 
 docname: draft-demosra-mtsv-01
-submissiontype: IETF
+submissiontype: independent
 number:
 date:
 v: 3
@@ -82,7 +82,8 @@ format that carries one or more sheets of tab-separated values in a
 single file. MTSV is TSV with one additional dimension: sheets are
 separated by the ASCII form feed (FF) character. A TSV file that
 contains no FF, and no CR other than in CRLF line breaks, is an MTSV
-file. This document also registers the text/prs.mtsv media type.
+file. This document also records the registration of the text/prs.mtsv
+media type.
 
 
 --- middle
@@ -379,9 +380,15 @@ Spreadsheets:
 
 ## Media Type Registration {#media-type}
 
-This document registers the text/prs.mtsv media type in the personal
-tree, according to {{Section 3.3 of RFC6838}}, using the template in
-{{Section 5.6 of RFC6838}}.
+IANA registered the text/prs.mtsv media type in the personal tree on
+2026-10-22, according to {{Section 3.3 of RFC6838}}, with
+draft-demosra-mtsv-01 as the published specification. IANA is requested
+to update the registration to the template below, which uses the
+template in {{Section 5.6 of RFC6838}}, and to replace the reference to
+draft-demosra-mtsv-01 with a reference to [RFCXXXX].
+
+Note to the RFC Editor: Please replace RFCXXXX with the number assigned
+to this document, and remove this note.
 
 Type name:
 : text
@@ -410,7 +417,7 @@ Interoperability considerations:
 : See {{interop}}.
 
 Published specification:
-: This document.
+: RFCXXXX
 
 Applications that use this media type:
 : Applications that store or exchange multiple sheets of tabular data

@@ -1,20 +1,23 @@
 # Contributing
 
-This repository relates to activities in the Internet Engineering Task Force
-([IETF](https://www.ietf.org/)). All material in this repository is considered
-Contributions to the IETF Standards Process, as defined in the intellectual
-property policies of IETF currently designated as
-[BCP 78](https://www.rfc-editor.org/info/bcp78),
-[BCP 79](https://www.rfc-editor.org/info/bcp79) and the
+This repository contains an Internet-Draft intended for publication as an
+RFC in the Independent Submission stream
+([RFC 4846](https://www.rfc-editor.org/info/rfc4846)).
+
+All material in this repository is part of an Internet-Draft and is subject
+to the intellectual property policies currently designated as
+[BCP 78](https://www.rfc-editor.org/info/bcp78) and
+[BCP 79](https://www.rfc-editor.org/info/bcp79), and to the
 [IETF Trust Legal Provisions (TLP) Relating to IETF Documents](http://trustee.ietf.org/trust-legal-provisions.html).
+Rights in documents of the Independent Submission stream are handled as
+[RFC 5744](https://www.rfc-editor.org/info/rfc5744) specifies.
 
 Any edit, commit, pull request, issue, comment or other change made to this
-repository constitutes Contributions to the IETF Standards Process
-(https://www.ietf.org/).
+repository is a contribution to this Internet-Draft under these terms.
 
-You agree to comply with all applicable IETF policies and procedures, including,
-BCP 78, 79, the TLP, and the TLP rules regarding code components (e.g. being
-subject to a Simplified BSD License) in Contributions.
+You agree to comply with BCP 78, BCP 79, the TLP, and the TLP rules regarding
+code components (e.g. being subject to a Simplified BSD License) in
+contributions.
 
 ## How to Contribute
 
