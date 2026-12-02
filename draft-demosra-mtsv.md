@@ -87,8 +87,8 @@ format that carries one or more sheets of tab-separated values in a
 single file. MTSV is TSV with one additional dimension: sheets are
 separated by the ASCII form feed (FF) character. A TSV file that is
 encoded in UTF-8, and that contains no NUL, no FF, and no CR other than
-in CRLF line breaks, is an MTSV file. This document also records the registration of the text/prs.mtsv
-media type.
+in CRLF line breaks, is an MTSV file. This document also records the
+registration of the text/prs.mtsv media type.
 
 
 --- middle
