@@ -533,12 +533,23 @@ reading large files or files with very many sheets.
 # Change Log
 {:removeInRFC="true"}
 
+draft-demosra-mtsv-02:
+: Required UTF-8 and removed the charset parameter, as Section 3 of
+  RFC 6657 recommends. Changed the encoding considerations from 8bit
+  to binary. Excluded NUL from fields and sheet names. Changed the
+  grammar so that a first sheet without an FF line has at least one
+  line, as the data model states. Stated that an empty line is a record
+  of one empty field. Recorded the registration of text/prs.mtsv and
+  requested an update of its reference. Changed the submission type to
+  independent. Added RFC 9839 and RFC 7464 to the Interoperability
+  Considerations. Used versioned references for UAX #14 and the UCD.
+
 draft-demosra-mtsv-01:
 : Gave every sheet a sheet name: the lines before the first FF form a
   first sheet whose sheet name is empty, and the term "unnamed sheet" is
   removed. Required generators to write an FF line before every sheet,
   and removed the rule on a first field that begins with U+FEFF, which
-  that makes unnecessary. Used "N/A" in the registration template, as
+  that requirement makes unnecessary. Used "N/A" in the registration template, as
   Section 5.6 of RFC 6838 asks.
 
 draft-demosra-mtsv-00:
