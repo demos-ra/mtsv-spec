@@ -36,7 +36,9 @@ informative:
   RFC2277:
   RFC4180:
   RFC6657:
+  RFC7464:
   RFC8259:
+  RFC9839:
   CSVW:
     target: https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/
     title: "Model for Tabular Data and Metadata on the Web"
@@ -81,8 +83,8 @@ This document defines Multi-Sheet Tab-Separated Values (MTSV), a text
 format that carries one or more sheets of tab-separated values in a
 single file. MTSV is TSV with one additional dimension: sheets are
 separated by the ASCII form feed (FF) character. A TSV file that is
-encoded in UTF-8, and that contains no FF and no CR other than in CRLF
-line breaks, is an MTSV file. This document also records the registration of the text/prs.mtsv
+encoded in UTF-8, and that contains no NUL, no FF, and no CR other than
+in CRLF line breaks, is an MTSV file. This document also records the registration of the text/prs.mtsv
 media type.
 
 
@@ -189,9 +191,9 @@ written without its FF line; its sheet name is empty. If there are no
 lines before the first FF, the first sheet is the sheet that begins
 with the first FF. A file with no lines has no sheets.
 
-A TSV file that is encoded in UTF-8, and that contains no FF and no CR
-other than in CRLF line breaks, is an MTSV file that consists of exactly
-one sheet, whose sheet name is empty.
+A TSV file that is encoded in UTF-8, and that contains no NUL, no FF,
+and no CR other than in CRLF line breaks, is an MTSV file that consists
+of exactly one sheet, whose sheet name is empty.
 
 
 # Syntax {#syntax}
@@ -218,7 +220,7 @@ An FF appears only at the start of a line.
 
 A sheet name is written on the line that begins with an FF, directly
 after the FF, and ends at the line break. A sheet name follows the same
-rules as a field: it cannot contain HT, LF, FF, or CR.
+rules as a field: it cannot contain NUL, HT, LF, FF, or CR.
 
 ## Grammar
 
@@ -231,8 +233,8 @@ header        = record
 record        = field *(HTAB field) eol
 field         = *field-char
 sheet-name    = *field-char
-field-char    = %x00-08 / %x0B / %x0E-10FFFF
-                ; any character except HTAB, LF, FF, and CR
+field-char    = %x01-08 / %x0B / %x0E-10FFFF
+                ; any character except NUL, HTAB, LF, FF, and CR
 FF            = %x0C
 eol           = LF / CRLF
 ~~~
@@ -277,7 +279,7 @@ A generator MUST end every record with a line break.
 A generator MUST write an FF line before every sheet, including the
 first, so that generated files can be concatenated ({{interop}}).
 
-A field or sheet name that contains HT, LF, FF, or CR cannot be
+A field or sheet name that contains NUL, HT, LF, FF, or CR cannot be
 represented in MTSV, as with fields that contain a tab in {{TSV}}. A
 generator MUST NOT write such a value. How a generator handles such
 values is out of scope.
@@ -358,9 +360,15 @@ Tab expansion:
 
 Control characters:
 : FF is a control character. Applications that remove or reject control
-  characters remove sheet boundaries. {{XML}} does not permit FF, so an
-  MTSV file cannot be carried as XML 1.0 character data without an
-  additional encoding.
+  characters remove sheet boundaries. {{XML}} does not permit FF or the
+  other C0 control characters except HT, LF, and CR, so an MTSV file
+  cannot be carried as XML 1.0 character data without an additional
+  encoding. A field or sheet name that contains such a character cannot
+  be represented in {{ODF}} or {{OOXML}} without an additional encoding.
+  The XML Characters and Unicode Assignables subsets of {{RFC9839}} also
+  exclude FF. In MTSV, FF is a protocol element, as RS (%x1E) is in
+  {{RFC7464}}; a protocol that restricts text to one of those subsets
+  needs an additional encoding to carry an MTSV file.
 
 Line endings:
 : Converting between LF and CRLF does not change the structure of an
@@ -502,6 +510,12 @@ formulas. Such applications need to treat imported fields as data.
 Sheet names can contain control characters. Applications that display
 sheet names need to take care that such characters do not mislead
 users.
+
+MTSV does not permit NUL ({{syntax}}). A parser that accepts NUL as
+non-conforming input ({{parsers}}) needs to process it without
+truncating the field or sheet name that contains it, as truncation at
+NUL can misalign fields or lose data in implementations that use
+NUL-terminated strings.
 
 Parsers that do not set limits ({{parsers}}) can exhaust resources when
 reading large files or files with very many sheets.
