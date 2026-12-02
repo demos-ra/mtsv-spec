@@ -384,8 +384,12 @@ Concatenation:
   an FF ({{generators}}).
 
 Unchanged structure:
-: Printing, Unicode normalization, and conversion between character
-  sets do not change the structure of an MTSV file.
+: Printing and Unicode normalization do not change the structure of an
+  MTSV file.
+
+Character encoding:
+: Conversion to a character encoding other than UTF-8 produces a file
+  that does not conform to this document ({{encoding}}).
 
 Spreadsheets:
 : Spreadsheet applications apply their own rules to sheet names, such
