@@ -424,8 +424,9 @@ Required parameters:
 : N/A
 
 Optional parameters:
-: N/A. The charset parameter is not used, as {{Section 3 of RFC6657}}
-  permits. MTSV files are encoded in UTF-8 ({{encoding}}).
+: N/A. The charset parameter is not used, and no default charset is
+  defined. MTSV files are encoded in UTF-8 ({{encoding}}); this states
+  how the charset is determined, as {{Section 3 of RFC6657}} requires.
 
 Encoding considerations:
 : binary. Fields and sheet names have no maximum length, so lines can
@@ -461,9 +462,6 @@ Additional information:
   : .mtsv
 
   Macintosh file type code(s):
-  : N/A
-
-  Object Identifier(s):
   : N/A
 
 Person & email address to contact for further information:
@@ -534,15 +532,23 @@ reading large files or files with very many sheets.
 {:removeInRFC="true"}
 
 draft-demosra-mtsv-02:
-: Required UTF-8 and removed the charset parameter, as Section 3 of
-  RFC 6657 recommends. Changed the encoding considerations from 8bit
-  to binary. Excluded NUL from fields and sheet names. Changed the
-  grammar so that a first sheet without an FF line has at least one
-  line, as the data model states. Stated that an empty line is a record
-  of one empty field. Recorded the registration of text/prs.mtsv and
-  requested an update of its reference. Changed the submission type to
-  independent. Added RFC 9839 and RFC 7464 to the Interoperability
-  Considerations. Used versioned references for UAX #14 and the UCD.
+: Required UTF-8 and removed the charset parameter and its default, as
+  Section 3 of RFC 6657 specifies for new text subtypes. Stated that
+  conversion to another character encoding produces a non-conforming
+  file. Changed the encoding considerations from 8bit to binary.
+  Excluded NUL from fields and sheet names, and added a security
+  consideration for parsers that accept NUL. Changed the grammar so
+  that a first sheet without an FF line has at least one line, as the
+  data model states, and a file with no lines has no sheets. Stated
+  that an empty line is a record of one empty field. Noted that two
+  examples omit the first FF line. Stated that XML 1.0, ODF, and OOXML
+  cannot carry C0 control characters other than HT, LF, and CR without
+  an additional encoding, and added RFC 9839 and RFC 7464 to the
+  Interoperability Considerations. Recorded the registration of
+  text/prs.mtsv, requested an update of the registration and its
+  reference, and removed a sentence that followed the registration
+  template. Changed the submission type to independent. Used versioned
+  references for UAX #14 and the UCD.
 
 draft-demosra-mtsv-01:
 : Gave every sheet a sheet name: the lines before the first FF form a
