@@ -32,6 +32,7 @@ normative:
       org: University of Minnesota Internet Gopher Team
 
 informative:
+  RFC2045:
   RFC2046:
   RFC2277:
   RFC4180:
@@ -46,15 +47,17 @@ informative:
       org: W3C
     date: 2015-12-17
   UAX14:
-    target: https://www.unicode.org/reports/tr14/
-    title: "Unicode Line Breaking Algorithm"
+    target: https://www.unicode.org/reports/tr14/tr14-57.html
+    title: "Unicode Standard Annex #14: Unicode Line Breaking Algorithm, Revision 57"
     author:
       org: Unicode Consortium
+    date: 2026-09-01
   UCD:
-    target: https://www.unicode.org/ucd/
-    title: "Unicode Character Database"
+    target: https://www.unicode.org/Public/18.0.0/ucd/
+    title: "Unicode Character Database, Version 18.0.0"
     author:
       org: Unicode Consortium
+    date: 2026-09
   XML:
     target: https://www.w3.org/TR/2008/REC-xml-20081126/
     title: "Extensible Markup Language (XML) 1.0 (Fifth Edition)"
