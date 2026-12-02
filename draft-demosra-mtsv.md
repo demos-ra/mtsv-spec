@@ -80,9 +80,9 @@ informative:
 This document defines Multi-Sheet Tab-Separated Values (MTSV), a text
 format that carries one or more sheets of tab-separated values in a
 single file. MTSV is TSV with one additional dimension: sheets are
-separated by the ASCII form feed (FF) character. A TSV file that
-contains no FF, and no CR other than in CRLF line breaks, is an MTSV
-file. This document also records the registration of the text/prs.mtsv
+separated by the ASCII form feed (FF) character. A TSV file that is
+encoded in UTF-8, and that contains no FF and no CR other than in CRLF
+line breaks, is an MTSV file. This document also records the registration of the text/prs.mtsv
 media type.
 
 
@@ -115,8 +115,7 @@ MTSV does not carry over these restrictions of the TSV grammar:
 * A sheet can consist of a header with no records, or of no lines at
   all, as a sheet can have no rows in {{OOXML}}.
 
-A TSV file that contains no FF, and no CR other than in CRLF line
-breaks, is an MTSV file ({{data-model}}).
+{{data-model}} states which TSV files are MTSV files.
 
 ## Out of Scope
 
@@ -186,11 +185,13 @@ Every sheet has a sheet name. An empty sheet name is permitted. Sheet
 names are not required to be unique.
 
 The lines before the first FF, if there are any, form the first sheet,
-written without its FF line; its sheet name is empty.
+written without its FF line; its sheet name is empty. If there are no
+lines before the first FF, the first sheet is the sheet that begins
+with the first FF. A file with no lines has no sheets.
 
-A TSV file that contains no FF, and no CR other than in CRLF line
-breaks, is an MTSV file that consists of exactly one sheet, whose sheet
-name is empty.
+A TSV file that is encoded in UTF-8, and that contains no FF and no CR
+other than in CRLF line breaks, is an MTSV file that consists of exactly
+one sheet, whose sheet name is empty.
 
 
 # Syntax {#syntax}
@@ -222,8 +223,8 @@ rules as a field: it cannot contain HT, LF, FF, or CR.
 ## Grammar
 
 ~~~ abnf
-mtsv-file     = first-sheet *named-sheet
-first-sheet   = sheet-body
+mtsv-file     = [first-sheet] *named-sheet
+first-sheet   = header *record
 named-sheet   = FF sheet-name eol sheet-body
 sheet-body    = [header *record]
 header        = record
@@ -239,6 +240,10 @@ eol           = LF / CRLF
 In addition to matching the grammar, each record in a sheet MUST have
 the same number of fields as the header of that sheet, as required by
 {{TSV}}.
+
+A line that contains no characters before its line break is a record
+that consists of one empty field. It is not an empty sheet; an empty
+sheet has no lines ({{data-model}}).
 
 
 # Parsers {#parsers}
@@ -280,7 +285,11 @@ values is out of scope.
 
 # Examples
 
-## Single Sheet
+The first sheets of the examples in {{ex-single}} and {{ex-empty}} are
+written without an FF line. A generator writes an FF line before every
+sheet ({{generators}}).
+
+## Single Sheet {#ex-single}
 
 This is the example from {{TSV}}. It is both a TSV file and an MTSV file
 with one sheet, whose sheet name is empty.
@@ -306,7 +315,7 @@ Name<TAB>Age<TAB>Address
 Bessy the Cow<TAB>5<TAB>Big Farm Way
 ~~~
 
-## Empty Sheet
+## Empty Sheet {#ex-empty}
 
 This MTSV file contains a first sheet with an empty sheet name, an
 empty sheet named "Empty", and a sheet named "Animals".
@@ -323,7 +332,7 @@ Bessy the Cow<TAB>5
 
 # Interoperability Considerations {#interop}
 
-{{relationship}} describes which TSV files are MTSV files. This section
+{{data-model}} states which TSV files are MTSV files. This section
 describes how common text processing affects MTSV files.
 
 MTSV gives structure to four characters: HT, LF, FF, and CR. These
@@ -456,8 +465,6 @@ Author:
 
 Change controller:
 : Demos Ra
-
-Files written by a generator begin with FF (%x0C).
 
 
 # Internationalization Considerations {#i18n}
