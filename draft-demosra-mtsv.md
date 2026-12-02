@@ -409,7 +409,7 @@ IANA registered the text/prs.mtsv media type in the personal tree on
 draft-demosra-mtsv-01 as the published specification. IANA is requested
 to update the registration to the template below, which uses the
 template in {{Section 5.6 of RFC6838}}, and to replace the reference to
-draft-demosra-mtsv-01 with a reference to [RFCXXXX].
+draft-demosra-mtsv-01 with a reference to RFCXXXX.
 
 Note to the RFC Editor: Please replace RFCXXXX with the number assigned
 to this document, and remove this note.
